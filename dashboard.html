@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — TaraBudget</title>
+<meta name="description" content="See your money overview at a glance with TaraBudget.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>👛</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-col">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <section class="hero">
+          <div>
+            <h2 id="greeting">Good morning! 👋</h2>
+            <p>Here's your money overview.</p>
+          </div>
+          <div class="hero__date" id="hero-date"></div>
+        </section>
+
+        <section class="summary-grid" id="summary-grid" aria-label="Financial summary">
+          <div class="summary-card skeleton" style="height:120px;"></div>
+          <div class="summary-card skeleton" style="height:120px;"></div>
+          <div class="summary-card skeleton" style="height:120px;"></div>
+          <div class="summary-card skeleton" style="height:120px;"></div>
+        </section>
+
+        <section class="insight-card" id="insight-card" style="display:none;">
+          <div class="insight-card__icon"><i data-lucide="sparkles"></i></div>
+          <div class="insight-card__body">
+            <div class="insight-card__title">Financial insight</div>
+            <div class="insight-card__list" id="insight-list"></div>
+          </div>
+        </section>
+
+        <section aria-label="Quick actions">
+          <div class="quick-actions">
+            <button class="quick-action quick-action--income" type="button" data-quick-action="add-income">
+              <span class="quick-action__icon"><i data-lucide="plus-circle"></i></span>
+              Add Income
+            </button>
+            <button class="quick-action quick-action--expense" type="button" data-quick-action="add-expense">
+              <span class="quick-action__icon"><i data-lucide="minus-circle"></i></span>
+              Add Expense
+            </button>
+            <button class="quick-action quick-action--budget" type="button" data-quick-action="create-budget">
+              <span class="quick-action__icon"><i data-lucide="pie-chart"></i></span>
+              Create Budget
+            </button>
+            <button class="quick-action quick-action--goal" type="button" data-quick-action="add-goal">
+              <span class="quick-action__icon"><i data-lucide="target"></i></span>
+              Add Savings Goal
+            </button>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div>
+            <div class="card chart-card">
+              <div class="section-title">
+                <h3>Income vs Expenses</h3>
+                <div class="chart-tabs" id="dash-chart-range">
+                  <button class="chart-tab is-active" data-range="monthly" type="button">Monthly</button>
+                  <button class="chart-tab" data-range="weekly" type="button">Weekly</button>
+                  <button class="chart-tab" data-range="yearly" type="button">Yearly</button>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-income-expense"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <h3>Recent Transactions</h3>
+                <a class="section-title__link" href="transactions.html">View all <i data-lucide="arrow-right"></i></a>
+              </div>
+              <div id="recent-transactions"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card chart-card">
+              <div class="section-title"><h3>Spending by Category</h3></div>
+              <div class="chart-canvas-wrap chart-canvas-wrap--sm">
+                <canvas id="chart-category-doughnut"></canvas>
+              </div>
+              <div class="category-legend" id="category-legend"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="bottomnav-root"></div>
+  <div id="modals-root"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

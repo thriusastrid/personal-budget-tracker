@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transactions — TaraBudget</title>
+<meta name="description" content="Search, filter, and manage every income and expense in TaraBudget.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>👛</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js" defer></script>
+</head>
+<body data-page="transactions">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-col">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <div class="flex-between mt-16" style="margin-bottom:20px;">
+          <p class="text-muted">Every income and expense you've logged, all in one place.</p>
+          <button class="btn btn--primary" data-quick-action="add-expense">
+            <i data-lucide="plus"></i> Add Transaction
+          </button>
+        </div>
+
+        <div class="page-toolbar">
+          <div class="search-field">
+            <i data-lucide="search"></i>
+            <input type="text" id="txn-search" placeholder="Search transactions...">
+          </div>
+          <div class="toolbar-select-group">
+            <select class="filter-select" id="filter-type">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select class="filter-select" id="filter-category">
+              <option value="all">All Categories</option>
+            </select>
+            <select class="filter-select" id="filter-date">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="week">This Week</option>
+              <option value="month">This Month</option>
+              <option value="lastmonth">Last Month</option>
+              <option value="year">This Year</option>
+            </select>
+            <select class="filter-select" id="sort-by">
+              <option value="date-desc">Newest First</option>
+              <option value="date-asc">Oldest First</option>
+              <option value="amount-desc">Amount: High to Low</option>
+              <option value="amount-asc">Amount: Low to High</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <table class="txn-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Transaction</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Payment Method</th>
+                <th style="text-align:right;">Amount</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txn-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="txn-cards" id="txn-cards-list"></div>
+
+        <div id="txn-empty-state"></div>
+        <div class="pagination" id="txn-pagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="bottomnav-root"></div>
+  <div id="modals-root"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

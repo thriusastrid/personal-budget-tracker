@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — TaraBudget
+</title>
+<meta name="description" content="Manage your profile, preferences, notifications, and data in TaraBudget.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>👛</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js" defer></script>
+</head>
+<body data-page="settings">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-col">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <div class="settings-grid">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <a href="#section-profile" class="is-active"><i data-lucide="user"></i> Profile</a>
+            <a href="#section-preferences"><i data-lucide="sliders-horizontal"></i> Preferences</a>
+            <a href="#section-notifications"><i data-lucide="bell"></i> Notifications</a>
+            <a href="#section-data"><i data-lucide="database"></i> Data</a>
+          </nav>
+
+          <div>
+            <section class="card settings-section" id="section-profile">
+              <h3>Profile</h3>
+              <p class="settings-section__desc">This is how TaraBudget greets you and signs your account.</p>
+              <div class="profile-avatar-row">
+                <span class="avatar" id="settings-avatar">JC</span>
+                <div>
+                  <button class="btn btn--ghost btn--sm" type="button" disabled>Change photo</button>
+                  <p class="text-muted" style="font-size:12px; margin-top:6px;">Photo upload isn't available in this demo.</p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="settings-name">Name</label>
+                  <input type="text" id="settings-name">
+                </div>
+                <div class="field">
+                  <label for="settings-email">Email</label>
+                  <input type="email" id="settings-email">
+                </div>
+              </div>
+              <button class="btn btn--primary" id="save-profile-btn">Save Changes</button>
+            </section>
+
+            <section class="card settings-section" id="section-preferences">
+              <h3>Preferences</h3>
+              <p class="settings-section__desc">Tune TaraBudget to how you like to see your money.</p>
+
+              <div class="settings-row">
+                <div><div class="settings-row__label">Currency</div><div class="settings-row__desc">Applies to every amount across the app.</div></div>
+                <select id="settings-currency" style="max-width:160px;">
+                  <option value="PHP">PHP — ₱</option>
+                  <option value="USD">USD — $</option>
+                  <option value="EUR">EUR — €</option>
+                  <option value="GBP">GBP — £</option>
+                  <option value="JPY">JPY — ¥</option>
+                  <option value="SGD">SGD — S$</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-row__label">Theme</div><div class="settings-row__desc">Switch between light and dark mode.</div></div>
+                <div class="theme-switch">
+                  <i data-lucide="sun"></i>
+                  <label class="switch">
+                    <input type="checkbox" id="settings-theme-toggle">
+                    <span class="switch__track"><span class="switch__thumb"></span></span>
+                  </label>
+                  <i data-lucide="moon"></i>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-row__label">Date Format</div><div class="settings-row__desc">How dates are displayed throughout TaraBudget.</div></div>
+                <select id="settings-date-format" style="max-width:180px;">
+                  <option value="MMM D, YYYY">Aug 12, 2026</option>
+                  <option value="DD/MM/YYYY">12/08/2026</option>
+                  <option value="MM/DD/YYYY">08/12/2026</option>
+                </select>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-row__label">First Day of Week</div><div class="settings-row__desc">Used for weekly filters and charts.</div></div>
+                <select id="settings-first-day" style="max-width:140px;">
+                  <option value="Sunday">Sunday</option>
+                  <option value="Monday">Monday</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="card settings-section" id="section-notifications">
+              <h3>Notifications</h3>
+              <p class="settings-section__desc">Choose the nudges you'd like TaraBudget to give you.</p>
+              <div class="settings-row">
+                <div><div class="settings-row__label">Budget Alerts</div><div class="settings-row__desc">Get notified when you're close to a category budget.</div></div>
+                <label class="switch"><input type="checkbox" id="notif-budget"><span class="switch__track"><span class="switch__thumb"></span></span></label>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-row__label">Spending Alerts</div><div class="settings-row__desc">Get notified about unusually high spending.</div></div>
+                <label class="switch"><input type="checkbox" id="notif-spending"><span class="switch__track"><span class="switch__thumb"></span></span></label>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-row__label">Savings Reminders</div><div class="settings-row__desc">Gentle reminders to contribute to your goals.</div></div>
+                <label class="switch"><input type="checkbox" id="notif-savings"><span class="switch__track"><span class="switch__thumb"></span></span></label>
+              </div>
+            </section>
+
+            <section class="card settings-section" id="section-data">
+              <h3>Data</h3>
+              <p class="settings-section__desc">Your data lives only in this browser's storage — export it to keep a backup.</p>
+              <div class="settings-actions-grid">
+                <button class="btn btn--ghost" id="export-data-btn"><i data-lucide="download"></i> Export Data</button>
+                <button class="btn btn--ghost" id="import-data-btn"><i data-lucide="upload"></i> Import Data</button>
+                <button class="btn btn--ghost" id="reset-demo-btn"><i data-lucide="refresh-ccw"></i> Reset Demo Data</button>
+                <button class="btn btn--danger" id="clear-data-btn"><i data-lucide="trash-2"></i> Clear All Data</button>
+              </div>
+              <input type="file" id="import-file-input" accept="application/json" class="visually-hidden">
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="bottomnav-root"></div>
+  <div id="modals-root"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

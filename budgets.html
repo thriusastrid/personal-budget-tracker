@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budgets — TaraBudget</title>
+<meta name="description" content="Set category budgets and track your spending against them in TaraBudget.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>👛</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js" defer></script>
+</head>
+<body data-page="budgets">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-col">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <div class="flex-between mt-16" style="margin-bottom:20px;">
+          <p class="text-muted">Set a monthly limit per category and TaraBudget will track it for you.</p>
+          <button class="btn btn--primary" id="new-budget-btn">
+            <i data-lucide="plus"></i> Create Budget
+          </button>
+        </div>
+
+        <div class="budgets-grid" id="budgets-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="bottomnav-root"></div>
+  <div id="modals-root"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/budgets.js"></script>
+</body>
+</html>

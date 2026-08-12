@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports — TaraBudget</title>
+<meta name="description" content="Understand your finances through interactive charts in TaraBudget.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><text y=%2220%22 font-size=%2220%22>👛</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.js" defer></script>
+</head>
+<body data-page="reports">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-col">
+      <div id="topbar-root"></div>
+
+      <main class="page-content">
+        <div class="flex-between mt-16" style="margin-bottom:20px;">
+          <p class="text-muted">A closer look at how your money moves.</p>
+          <div class="chart-tabs" id="report-range">
+            <button class="chart-tab is-active" data-range="monthly" type="button">Monthly</button>
+            <button class="chart-tab" data-range="weekly" type="button">Weekly</button>
+            <button class="chart-tab" data-range="yearly" type="button">Yearly</button>
+          </div>
+        </div>
+
+        <div class="reports-grid">
+          <div class="card chart-card">
+            <div class="section-title"><h3>Income vs Expenses</h3></div>
+            <div class="chart-canvas-wrap"><canvas id="report-income-expense"></canvas></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="section-title"><h3>Spending by Category</h3></div>
+            <div class="chart-canvas-wrap"><canvas id="report-category-doughnut"></canvas></div>
+            <div class="category-legend" id="report-category-legend"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="section-title"><h3>Cash Flow</h3></div>
+            <div class="chart-canvas-wrap"><canvas id="report-cash-flow"></canvas></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="section-title"><h3>Monthly Spending</h3></div>
+            <div class="chart-canvas-wrap"><canvas id="report-monthly-bar"></canvas></div>
+          </div>
+
+          <div class="card insight-list-card reports-grid--full">
+            <div class="section-title"><h3>Financial Insights</h3></div>
+            <div id="report-insights"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="bottomnav-root"></div>
+  <div id="modals-root"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
